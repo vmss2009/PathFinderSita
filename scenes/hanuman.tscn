@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://dc833xmhgbi2m"]
+
+[ext_resource type="Script" uid="uid://x5krk8qjc5ni" path="res://scripts/hanuman.gd" id="1_qwpjo"]
+[ext_resource type="Texture2D" uid="uid://corxqvgrvkl30" path="res://assets/icon.svg" id="1_vuyyh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vuyyh"]
+size = Vector2(126, 127)
+
+[node name="Hanuman" type="CharacterBody2D"]
+script = ExtResource("1_qwpjo")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(0.79269457, 0.3783894, 0.0943507, 1)
+texture = ExtResource("1_vuyyh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_vuyyh")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position_smoothing_enabled = true

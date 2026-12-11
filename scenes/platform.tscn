@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://b8ima5t4560ae"]
+
+[ext_resource type="Texture2D" uid="uid://corxqvgrvkl30" path="res://assets/icon.svg" id="1_ba0x2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nlgqw"]
+size = Vector2(126, 126)
+
+[node name="Platform" type="StaticBody2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(0.5019608, 0.5019608, 0.5019608, 1)
+texture = ExtResource("1_ba0x2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1, 0)
+shape = SubResource("RectangleShape2D_nlgqw")
