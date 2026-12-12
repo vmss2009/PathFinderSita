@@ -1,0 +1,55 @@
+[gd_scene load_steps=7 format=3 uid="uid://2lebdmynl7hn"]
+
+[ext_resource type="Texture2D" uid="uid://bda42a2fnw238" path="res://assets/garden.jpeg" id="1_7ulfr"]
+[ext_resource type="PackedScene" uid="uid://b8ima5t4560ae" path="res://scenes/platform.tscn" id="1_o3s0l"]
+[ext_resource type="PackedScene" uid="uid://dc833xmhgbi2m" path="res://scenes/hanuman.tscn" id="2_ob2rh"]
+[ext_resource type="Script" uid="uid://cn1ivb8yqcgs1" path="res://scripts/sita.gd" id="4_whd8k"]
+[ext_resource type="Texture2D" uid="uid://dxkejgmwngx2p" path="res://assets/Sita.jpeg" id="5_ylnau"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7ulfr"]
+size = Vector2(154, 144)
+
+[node name="AshokVatika" type="Node2D"]
+
+[node name="BackGround" type="Sprite2D" parent="."]
+position = Vector2(1271.2501, 586.25)
+scale = Vector2(4.413044, 1.2110695)
+texture = ExtResource("1_7ulfr")
+
+[node name="Platforms" type="Node2D" parent="."]
+
+[node name="Ground" parent="Platforms" instance=ExtResource("1_o3s0l")]
+position = Vector2(1260, 550)
+scale = Vector2(20, 1)
+
+[node name="Platform" parent="Platforms" instance=ExtResource("1_o3s0l")]
+position = Vector2(700, 340)
+scale = Vector2(2, 0.3)
+
+[node name="Hanuman" parent="." instance=ExtResource("2_ob2rh")]
+position = Vector2(150, 400)
+
+[node name="Guards" type="Node2D" parent="."]
+
+[node name="Sita" type="Area2D" parent="."]
+position = Vector2(2300, 415)
+script = ExtResource("4_whd8k")
+
+[node name="Sprite2D" type="Sprite2D" parent="Sita"]
+scale = Vector2(0.34340045, 0.3232662)
+texture = ExtResource("5_ylnau")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sita"]
+shape = SubResource("RectangleShape2D_7ulfr")
+
+[node name="Message" type="Label" parent="Sita"]
+visible = false
+offset_left = -300.0
+offset_top = -170.0
+offset_right = 199.0
+offset_bottom = -131.0
+theme_override_font_sizes/font_size = 28
+text = "Jai Shri Ram! 
+Hanuman has found Mata Sita and gives her Rama's ring."
+
+[connection signal="body_entered" from="Sita" to="Sita" method="_on_body_entered"]

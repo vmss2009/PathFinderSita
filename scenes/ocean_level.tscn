@@ -1,19 +1,33 @@
-[gd_scene load_steps=3 format=3 uid="uid://bmh7iljg5gweu"]
+[gd_scene load_steps=11 format=3 uid="uid://bmh7iljg5gweu"]
 
 [ext_resource type="PackedScene" uid="uid://b8ima5t4560ae" path="res://scenes/platform.tscn" id="1_4fd0q"]
 [ext_resource type="PackedScene" uid="uid://dc833xmhgbi2m" path="res://scenes/hanuman.tscn" id="2_4d80h"]
+[ext_resource type="Script" uid="uid://bi1211l38wkje" path="res://scripts/sea.gd" id="3_4d80h"]
+[ext_resource type="Script" uid="uid://cmq47gskb54f7" path="res://scripts/checkpoint.gd" id="4_qux12"]
+[ext_resource type="PackedScene" uid="uid://dcjkwl1q1ys0c" path="res://scenes/Rakshasa.tscn" id="5_0sajg"]
+[ext_resource type="Script" uid="uid://20rxdo3ds2on" path="res://scripts/lanka_gate.gd" id="6_fr2pi"]
+[ext_resource type="Texture2D" uid="uid://bysmpcf147o8y" path="res://assets/gate.jpeg" id="7_o31cr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4fd0q"]
+size = Vector2(8588.5, 411)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qux12"]
+size = Vector2(1017, 159)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k3cpr"]
+size = Vector2(100, 300)
 
 [node name="OceanLevel" type="Node2D"]
 
 [node name="Platform" parent="." instance=ExtResource("1_4fd0q")]
-position = Vector2(446, 500)
+position = Vector2(413, 321)
 scale = Vector2(5, 1)
 
 [node name="Hanuman" parent="." instance=ExtResource("2_4d80h")]
-position = Vector2(430, 336)
+position = Vector2(397, 157)
 
 [node name="Platforms" type="Node2D" parent="."]
-position = Vector2(431, 635)
+position = Vector2(398, 456)
 
 [node name="Platform" parent="Platforms" instance=ExtResource("1_4fd0q")]
 position = Vector2(537, -140)
@@ -41,3 +55,73 @@ scale = Vector2(8, 2)
 [node name="LankaShore" parent="Platforms" instance=ExtResource("1_4fd0q")]
 position = Vector2(7386.0005, -113)
 scale = Vector2(15, 1)
+
+[node name="Sea" type="Area2D" parent="."]
+position = Vector2(268, 1036)
+script = ExtResource("3_4d80h")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sea"]
+position = Vector2(4186.75, -196)
+shape = SubResource("RectangleShape2D_4fd0q")
+
+[node name="ColorRect" type="ColorRect" parent="Sea"]
+offset_left = -108.0
+offset_top = 265.0
+offset_right = 8561.0
+offset_bottom = 1567.0
+
+[node name="MainakaRest" type="Area2D" parent="."]
+position = Vector2(2880, 90)
+script = ExtResource("4_qux12")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MainakaRest"]
+position = Vector2(118.5, 91.5)
+shape = SubResource("RectangleShape2D_qux12")
+
+[node name="Enemies" type="Node2D" parent="."]
+position = Vector2(1683, 195)
+
+[node name="Rakshasa" parent="Enemies" instance=ExtResource("5_0sajg")]
+position = Vector2(5464, 23)
+
+[node name="Rakshasa2" parent="Enemies" instance=ExtResource("5_0sajg")]
+position = Vector2(3725, -31)
+
+[node name="Rakshasa3" parent="Enemies" instance=ExtResource("5_0sajg")]
+position = Vector2(1228, 7)
+
+[node name="Simhika" parent="Enemies" instance=ExtResource("5_0sajg")]
+position = Vector2(4317, -105)
+scale = Vector2(2, 2)
+speed = 60.0
+health = 3
+
+[node name="Sprite2D" parent="Enemies/Simhika" index="0"]
+modulate = Color(0.2797579, 0.63045764, 0, 1)
+
+[node name="Lankini" parent="Enemies" instance=ExtResource("5_0sajg")]
+position = Vector2(6617, -95)
+scale = Vector2(2.5, 2.5)
+speed = 120.0
+health = 5
+
+[node name="Sprite2D" parent="Enemies/Lankini" index="0"]
+modulate = Color(0.83231485, 0.22114691, 0.7967103, 1)
+
+[node name="LankaGate" type="Area2D" parent="."]
+position = Vector2(8600, 130)
+script = ExtResource("6_fr2pi")
+next_scene = "uid://2lebdmynl7hn"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LankaGate"]
+shape = SubResource("RectangleShape2D_k3cpr")
+
+[node name="Sprite2D" type="Sprite2D" parent="LankaGate"]
+texture = ExtResource("7_o31cr")
+
+[connection signal="body_entered" from="Sea" to="Sea" method="_on_body_entered"]
+[connection signal="body_entered" from="MainakaRest" to="MainakaRest" method="_on_body_entered"]
+[connection signal="body_entered" from="LankaGate" to="LankaGate" method="_on_body_entered"]
+
+[editable path="Enemies/Simhika"]
+[editable path="Enemies/Lankini"]

@@ -1,10 +1,14 @@
-[gd_scene load_steps=4 format=3 uid="uid://dc833xmhgbi2m"]
+[gd_scene load_steps=6 format=3 uid="uid://dc833xmhgbi2m"]
 
 [ext_resource type="Script" uid="uid://x5krk8qjc5ni" path="res://scripts/hanuman.gd" id="1_qwpjo"]
 [ext_resource type="Texture2D" uid="uid://corxqvgrvkl30" path="res://assets/icon.svg" id="1_vuyyh"]
+[ext_resource type="Texture2D" uid="uid://dhex62ybv4jr3" path="res://assets/images.jpeg" id="3_utejk"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vuyyh"]
 size = Vector2(126, 127)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5fce4"]
+size = Vector2(80, 80)
 
 [node name="Hanuman" type="CharacterBody2D"]
 script = ExtResource("1_qwpjo")
@@ -19,3 +23,13 @@ shape = SubResource("RectangleShape2D_vuyyh")
 
 [node name="Camera2D" type="Camera2D" parent="."]
 position_smoothing_enabled = true
+
+[node name="Gada" type="Area2D" parent="."]
+visible = false
+position = Vector2(70, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Gada"]
+texture = ExtResource("3_utejk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Gada"]
+shape = SubResource("RectangleShape2D_5fce4")

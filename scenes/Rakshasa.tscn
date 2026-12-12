@@ -1,0 +1,32 @@
+[gd_scene load_steps=5 format=3 uid="uid://dcjkwl1q1ys0c"]
+
+[ext_resource type="Texture2D" uid="uid://corxqvgrvkl30" path="res://assets/icon.svg" id="1_de6kl"]
+[ext_resource type="Script" uid="uid://ceuxukctbemyc" path="res://scripts/enemy.gd" id="1_lk0b0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lk0b0"]
+size = Vector2(126, 126)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_khj0h"]
+size = Vector2(142, 142)
+
+[node name="Rakshasa" type="CharacterBody2D"]
+script = ExtResource("1_lk0b0")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(1, 0, 0, 1)
+texture = ExtResource("1_de6kl")
+flip_h = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_lk0b0")
+
+[node name="FloorCheck" type="RayCast2D" parent="."]
+position = Vector2(-40, 0)
+target_position = Vector2(0, 80)
+
+[node name="HitArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitArea"]
+shape = SubResource("RectangleShape2D_khj0h")
+
+[connection signal="body_entered" from="HitArea" to="." method="_on_hit_area_body_entered"]
