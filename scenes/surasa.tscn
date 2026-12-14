@@ -1,0 +1,47 @@
+[gd_scene load_steps=7 format=3 uid="uid://bkft602xfqous"]
+
+[ext_resource type="Texture2D" uid="uid://mcc2byj23f80" path="res://assets/surasa.png" id="1_j8p8x"]
+[ext_resource type="PackedScene" uid="uid://b8ima5t4560ae" path="res://scenes/platform.tscn" id="2_j8p8x"]
+[ext_resource type="Script" uid="uid://bsk26m6y2fond" path="res://scripts/blessing.gd" id="3_j8p8x"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yed2h"]
+size = Vector2(200, 900)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vr33p"]
+size = Vector2(80, 337)
+
+[sub_resource type="LabelSettings" id="LabelSettings_lpjaf"]
+
+[node name="Surasa" type="StaticBody2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -480)
+texture = ExtResource("1_j8p8x")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -510)
+shape = SubResource("RectangleShape2D_yed2h")
+
+[node name="Floor" parent="." instance=ExtResource("2_j8p8x")]
+position = Vector2(0, 32)
+scale = Vector2(5, 0.5)
+
+[node name="Blessing" type="Area2D" parent="."]
+position = Vector2(210, -60)
+script = ExtResource("3_j8p8x")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Blessing"]
+position = Vector2(0, -108.5)
+shape = SubResource("RectangleShape2D_vr33p")
+
+[node name="Message" type="Label" parent="Blessing"]
+visible = false
+offset_left = -150.0
+offset_top = -200.0
+offset_right = 48.0
+offset_bottom = -177.0
+theme_override_font_sizes/font_size = 28
+text = "Surasa blesses Hanuman!"
+label_settings = SubResource("LabelSettings_lpjaf")
+
+[connection signal="body_entered" from="Blessing" to="Blessing" method="_on_body_entered"]

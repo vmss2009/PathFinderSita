@@ -1,8 +1,61 @@
-[gd_scene load_steps=6 format=3 uid="uid://dc833xmhgbi2m"]
+[gd_scene load_steps=15 format=3 uid="uid://dc833xmhgbi2m"]
 
 [ext_resource type="Script" uid="uid://x5krk8qjc5ni" path="res://scripts/hanuman.gd" id="1_qwpjo"]
-[ext_resource type="Texture2D" uid="uid://corxqvgrvkl30" path="res://assets/icon.svg" id="1_vuyyh"]
-[ext_resource type="Texture2D" uid="uid://dhex62ybv4jr3" path="res://assets/images.jpeg" id="3_utejk"]
+[ext_resource type="Texture2D" uid="uid://j3rlajj8mkgk" path="res://assets/hanuman_frames/idle_1.png" id="2_5fce4"]
+[ext_resource type="Texture2D" uid="uid://c007d8e21nohc" path="res://assets/hanuman_frames/idle_2.png" id="3_bhjn4"]
+[ext_resource type="Texture2D" uid="uid://di4a1kg1gupsv" path="res://assets/gada.png" id="3_utejk"]
+[ext_resource type="Texture2D" uid="uid://b86yxc33n8jxo" path="res://assets/hanuman_frames/jump_1.png" id="4_cmq0m"]
+[ext_resource type="Texture2D" uid="uid://b0ivumiqr7ibi" path="res://assets/hanuman_frames/run_1.png" id="5_2pxq2"]
+[ext_resource type="Texture2D" uid="uid://bchpfdf3t51pw" path="res://assets/hanuman_frames/run_2.png" id="6_3ul8b"]
+[ext_resource type="Texture2D" uid="uid://b5dsj28m5nfuw" path="res://assets/hanuman_frames/run_3.png" id="7_np2jg"]
+[ext_resource type="Texture2D" uid="uid://c6t0ei3n5rmcv" path="res://assets/hanuman_frames/run_4.png" id="8_7q0o6"]
+[ext_resource type="Texture2D" uid="uid://8han6qak7g6g" path="res://assets/hanuman_frames/run_5.png" id="9_tq8tp"]
+[ext_resource type="Texture2D" uid="uid://bqjglc2bdfxpm" path="res://assets/hanuman_frames/run_6.png" id="10_twh7d"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_v4odu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_5fce4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_bhjn4")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_cmq0m")
+}],
+"loop": true,
+"name": &"jump",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_2pxq2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_3ul8b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_np2jg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_7q0o6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_tq8tp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_twh7d")
+}],
+"loop": true,
+"name": &"run",
+"speed": 8.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vuyyh"]
 size = Vector2(126, 127)
@@ -13,9 +66,11 @@ size = Vector2(80, 80)
 [node name="Hanuman" type="CharacterBody2D"]
 script = ExtResource("1_qwpjo")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
-modulate = Color(0.79269457, 0.3783894, 0.0943507, 1)
-texture = ExtResource("1_vuyyh")
+[node name="AnimationPlayer2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_v4odu")
+animation = &"jump"
+autoplay = "idle"
+frame_progress = 0.35886642
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -0.5)
@@ -25,8 +80,8 @@ shape = SubResource("RectangleShape2D_vuyyh")
 position_smoothing_enabled = true
 
 [node name="Gada" type="Area2D" parent="."]
-visible = false
 position = Vector2(70, 0)
+rotation = 1.2217305
 
 [node name="Sprite2D" type="Sprite2D" parent="Gada"]
 texture = ExtResource("3_utejk")

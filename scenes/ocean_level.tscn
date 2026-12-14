@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://bmh7iljg5gweu"]
+[gd_scene load_steps=12 format=3 uid="uid://bmh7iljg5gweu"]
 
 [ext_resource type="PackedScene" uid="uid://b8ima5t4560ae" path="res://scenes/platform.tscn" id="1_4fd0q"]
 [ext_resource type="PackedScene" uid="uid://dc833xmhgbi2m" path="res://scenes/hanuman.tscn" id="2_4d80h"]
@@ -6,7 +6,8 @@
 [ext_resource type="Script" uid="uid://cmq47gskb54f7" path="res://scripts/checkpoint.gd" id="4_qux12"]
 [ext_resource type="PackedScene" uid="uid://dcjkwl1q1ys0c" path="res://scenes/Rakshasa.tscn" id="5_0sajg"]
 [ext_resource type="Script" uid="uid://20rxdo3ds2on" path="res://scripts/lanka_gate.gd" id="6_fr2pi"]
-[ext_resource type="Texture2D" uid="uid://bysmpcf147o8y" path="res://assets/gate.jpeg" id="7_o31cr"]
+[ext_resource type="Texture2D" uid="uid://joldomht8oys" path="res://assets/gate.png" id="7_o31cr"]
+[ext_resource type="PackedScene" uid="uid://bkft602xfqous" path="res://scenes/surasa.tscn" id="8_o31cr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4fd0q"]
 size = Vector2(8588.5, 411)
@@ -30,26 +31,23 @@ position = Vector2(397, 157)
 position = Vector2(398, 456)
 
 [node name="Platform" parent="Platforms" instance=ExtResource("1_4fd0q")]
-position = Vector2(537, -140)
+position = Vector2(818, -149)
 
 [node name="Platform2" parent="Platforms" instance=ExtResource("1_4fd0q")]
-position = Vector2(1291, -145)
+position = Vector2(1448, -141)
 
 [node name="Mainaka" parent="Platforms" instance=ExtResource("1_4fd0q")]
 position = Vector2(2609, -68)
 scale = Vector2(8, 2)
 
-[node name="Platform5" parent="Platforms" instance=ExtResource("1_4fd0q")]
-position = Vector2(3644, -80)
-
 [node name="Platform6" parent="Platforms" instance=ExtResource("1_4fd0q")]
-position = Vector2(4103, -75)
+position = Vector2(4275, -94)
 
 [node name="Platform7" parent="Platforms" instance=ExtResource("1_4fd0q")]
-position = Vector2(4617, -83)
+position = Vector2(4763, -96)
 
 [node name="Mainaka2" parent="Platforms" instance=ExtResource("1_4fd0q")]
-position = Vector2(5420, -96)
+position = Vector2(5771, -55)
 scale = Vector2(8, 2)
 
 [node name="LankaShore" parent="Platforms" instance=ExtResource("1_4fd0q")]
@@ -85,16 +83,15 @@ position = Vector2(1683, 195)
 position = Vector2(5464, 23)
 
 [node name="Rakshasa2" parent="Enemies" instance=ExtResource("5_0sajg")]
-position = Vector2(3725, -31)
+position = Vector2(4504, 10)
 
 [node name="Rakshasa3" parent="Enemies" instance=ExtResource("5_0sajg")]
 position = Vector2(1228, 7)
 
 [node name="Simhika" parent="Enemies" instance=ExtResource("5_0sajg")]
-position = Vector2(4317, -105)
+position = Vector2(4824, -72)
 scale = Vector2(2, 2)
 speed = 60.0
-health = 3
 
 [node name="Sprite2D" parent="Enemies/Simhika" index="0"]
 modulate = Color(0.2797579, 0.63045764, 0, 1)
@@ -103,7 +100,7 @@ modulate = Color(0.2797579, 0.63045764, 0, 1)
 position = Vector2(6617, -95)
 scale = Vector2(2.5, 2.5)
 speed = 120.0
-health = 5
+health = 0
 
 [node name="Sprite2D" parent="Enemies/Lankini" index="0"]
 modulate = Color(0.83231485, 0.22114691, 0.7967103, 1)
@@ -118,6 +115,9 @@ shape = SubResource("RectangleShape2D_k3cpr")
 
 [node name="Sprite2D" type="Sprite2D" parent="LankaGate"]
 texture = ExtResource("7_o31cr")
+
+[node name="Surasa" parent="." instance=ExtResource("8_o31cr")]
+position = Vector2(4099, 415)
 
 [connection signal="body_entered" from="Sea" to="Sea" method="_on_body_entered"]
 [connection signal="body_entered" from="MainakaRest" to="MainakaRest" method="_on_body_entered"]

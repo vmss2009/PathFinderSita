@@ -1,8 +1,36 @@
-[gd_scene load_steps=7 format=3 uid="uid://cohjvdyqurdby"]
+[gd_scene load_steps=8 format=3 uid="uid://cohjvdyqurdby"]
 
 [ext_resource type="Script" uid="uid://krqie4ygenyo" path="res://scripts/start_screen.gd" id="1_he1sj"]
 [ext_resource type="Texture2D" uid="uid://gvg28k0fbqkn" path="res://assets/Free-Mountain-Backgrounds-Pixel-Art2-720x480.webp" id="1_o7i0r"]
-[ext_resource type="Texture2D" uid="uid://buwah7cn0bah4" path="res://assets/raf,360x360,075,t,fafafa_ca443f4786.webp" id="3_he1sj"]
+[ext_resource type="Texture2D" uid="uid://dorqmv6xh260f" path="res://assets/hanuman_big.svg" id="3_he1sj"]
+[ext_resource type="FontFile" uid="uid://ci55yw2tn4go6" path="res://assets/Pixelify_Sans/static/PixelifySans-Bold.ttf" id="4_r2jwc"]
+
+[sub_resource type="Animation" id="Animation_hm208"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Hanuman:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(88, 392)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Hanuman:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
 
 [sub_resource type="Animation" id="Animation_r2jwc"]
 resource_name = "leap"
@@ -32,33 +60,6 @@ tracks/1/keys = {
 "values": [Vector2(1, 1), Vector2(2, 2)]
 }
 
-[sub_resource type="Animation" id="Animation_hm208"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Hanuman:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(88, 392)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Hanuman:scale")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(1, 1)]
-}
-
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_5pab1"]
 _data = {
 &"RESET": SubResource("Animation_hm208"),
@@ -70,8 +71,8 @@ position = Vector2(-1, 1)
 script = ExtResource("1_he1sj")
 
 [node name="Background" type="Sprite2D" parent="."]
-position = Vector2(577.00006, 327)
-scale = Vector2(1.5999999, 1.3499999)
+position = Vector2(1358.5001, 810.5)
+scale = Vector2(3.7708335, 3.3645833)
 texture = ExtResource("1_o7i0r")
 
 [node name="Hanuman" type="Sprite2D" parent="."]
@@ -79,18 +80,20 @@ position = Vector2(88, 392)
 texture = ExtResource("3_he1sj")
 
 [node name="Title" type="Label" parent="."]
-offset_left = 56.0
-offset_top = 77.0
-offset_right = 464.0
-offset_bottom = 137.0
-theme_override_font_sizes/font_size = 26
+offset_left = 603.0
+offset_top = 993.0
+offset_right = 2226.0
+offset_bottom = 1158.0
+theme_override_fonts/font = ExtResource("4_r2jwc")
+theme_override_font_sizes/font_size = 100
 text = "Hanuman searching for Sita devi"
 
 [node name="StartButton" type="Button" parent="."]
-offset_left = 885.0
-offset_top = 442.0
-offset_right = 1122.0
-offset_bottom = 574.0
+offset_left = 1242.0
+offset_top = 1244.0
+offset_right = 1479.0
+offset_bottom = 1376.0
+theme_override_fonts/font = ExtResource("4_r2jwc")
 theme_override_font_sizes/font_size = 50
 text = "Start"
 

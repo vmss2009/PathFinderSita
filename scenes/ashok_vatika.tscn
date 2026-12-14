@@ -1,10 +1,11 @@
-[gd_scene load_steps=7 format=3 uid="uid://2lebdmynl7hn"]
+[gd_scene load_steps=8 format=3 uid="uid://2lebdmynl7hn"]
 
-[ext_resource type="Texture2D" uid="uid://bda42a2fnw238" path="res://assets/garden.jpeg" id="1_7ulfr"]
+[ext_resource type="Texture2D" uid="uid://c18jhvkmqlpfq" path="res://assets/ashok_vatika_bg.png" id="1_7ulfr"]
 [ext_resource type="PackedScene" uid="uid://b8ima5t4560ae" path="res://scenes/platform.tscn" id="1_o3s0l"]
 [ext_resource type="PackedScene" uid="uid://dc833xmhgbi2m" path="res://scenes/hanuman.tscn" id="2_ob2rh"]
 [ext_resource type="Script" uid="uid://cn1ivb8yqcgs1" path="res://scripts/sita.gd" id="4_whd8k"]
-[ext_resource type="Texture2D" uid="uid://dxkejgmwngx2p" path="res://assets/Sita.jpeg" id="5_ylnau"]
+[ext_resource type="Texture2D" uid="uid://d0tk3vsgi821k" path="res://assets/Sita.png" id="5_7ulfr"]
+[ext_resource type="FontFile" uid="uid://ci55yw2tn4go6" path="res://assets/Pixelify_Sans/static/PixelifySans-Bold.ttf" id="6_whd8k"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7ulfr"]
 size = Vector2(154, 144)
@@ -12,8 +13,7 @@ size = Vector2(154, 144)
 [node name="AshokVatika" type="Node2D"]
 
 [node name="BackGround" type="Sprite2D" parent="."]
-position = Vector2(1271.2501, 586.25)
-scale = Vector2(4.413044, 1.2110695)
+position = Vector2(1280, 300)
 texture = ExtResource("1_7ulfr")
 
 [node name="Platforms" type="Node2D" parent="."]
@@ -37,7 +37,7 @@ script = ExtResource("4_whd8k")
 
 [node name="Sprite2D" type="Sprite2D" parent="Sita"]
 scale = Vector2(0.34340045, 0.3232662)
-texture = ExtResource("5_ylnau")
+texture = ExtResource("5_7ulfr")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Sita"]
 shape = SubResource("RectangleShape2D_7ulfr")
@@ -48,8 +48,58 @@ offset_left = -300.0
 offset_top = -170.0
 offset_right = 199.0
 offset_bottom = -131.0
+theme_override_fonts/font = ExtResource("6_whd8k")
 theme_override_font_sizes/font_size = 28
 text = "Jai Shri Ram! 
 Hanuman has found Mata Sita and gives her Rama's ring."
 
+[node name="EndScreen" type="CanvasLayer" parent="Sita"]
+
+[node name="Box" type="Panel" parent="Sita/EndScreen"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 180.0
+offset_top = -149.0
+offset_right = 880.0
+offset_bottom = 251.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Sita/EndScreen/Box"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="Title" type="Label" parent="Sita/EndScreen/Box/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_whd8k")
+theme_override_font_sizes/font_size = 48
+text = "Mission Complete!!"
+horizontal_alignment = 1
+
+[node name="Story" type="Label" parent="Sita/EndScreen/Box/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_whd8k")
+theme_override_font_sizes/font_size = 24
+text = "Hanuman has found Mata Sita!! Jai Shri Ram!
+"
+horizontal_alignment = 1
+
+[node name="RestartButton" type="Button" parent="Sita/EndScreen/Box/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("6_whd8k")
+theme_override_font_sizes/font_size = 28
+text = "Play Again?"
+
 [connection signal="body_entered" from="Sita" to="Sita" method="_on_body_entered"]
+[connection signal="pressed" from="Sita/EndScreen/Box/VBoxContainer/RestartButton" to="Sita" method="_on_restart_button_pressed"]
