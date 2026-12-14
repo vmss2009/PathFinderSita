@@ -33,3 +33,7 @@ Used AI for debugging and fixing some bugs
 <img width="1437" height="841" alt="image" src="https://github.com/user-attachments/assets/89bd3900-b19b-47a4-9249-bef4c10a172d" />
 
 <img width="1440" height="848" alt="image" src="https://github.com/user-attachments/assets/5c26d855-a9af-4e8e-9502-ee69f0c14eea" />
+
+Disclaimer
+
+This is a fan based game project. This is not affiliated with the movie's film producers or anyone.
