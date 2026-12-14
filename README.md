@@ -16,6 +16,10 @@ Made using Godot 4.5
 2. Attack - J
 3. Shrink - K
 
+## AI Usage
+
+Used AI for debugging and fixing some bugs
+
 ## Screenshots
 
 <img width="1440" height="848" alt="image" src="https://github.com/user-attachments/assets/fd976810-5258-4273-84a9-aa6756a9c192" />
