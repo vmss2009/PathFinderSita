@@ -17,7 +17,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(88, 392)]
+"values": [Vector2(300, 1000)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -45,7 +45,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 2),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(88, 392), Vector2(1221, 93)]
+"values": [Vector2(300, 1000), Vector2(3100, -350)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -76,7 +76,7 @@ scale = Vector2(3.7708335, 3.3645833)
 texture = ExtResource("1_o7i0r")
 
 [node name="Hanuman" type="Sprite2D" parent="."]
-position = Vector2(88, 392)
+position = Vector2(300, 1000)
 texture = ExtResource("3_he1sj")
 
 [node name="Title" type="Label" parent="."]
@@ -101,5 +101,9 @@ text = "Start"
 libraries = {
 &"": SubResource("AnimationLibrary_5pab1")
 }
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(1358, 810)
+zoom = Vector2(0.47, 0.47)
 
 [connection signal="pressed" from="StartButton" to="." method="_on_start_button_pressed"]

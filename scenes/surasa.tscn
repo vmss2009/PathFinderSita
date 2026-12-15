@@ -1,8 +1,9 @@
-[gd_scene load_steps=7 format=3 uid="uid://bkft602xfqous"]
+[gd_scene load_steps=8 format=3 uid="uid://bkft602xfqous"]
 
 [ext_resource type="Texture2D" uid="uid://mcc2byj23f80" path="res://assets/surasa.png" id="1_j8p8x"]
 [ext_resource type="PackedScene" uid="uid://b8ima5t4560ae" path="res://scenes/platform.tscn" id="2_j8p8x"]
 [ext_resource type="Script" uid="uid://bsk26m6y2fond" path="res://scripts/blessing.gd" id="3_j8p8x"]
+[ext_resource type="FontFile" uid="uid://ci55yw2tn4go6" path="res://assets/Pixelify_Sans/static/PixelifySans-Bold.ttf" id="4_yed2h"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yed2h"]
 size = Vector2(200, 900)
@@ -36,11 +37,12 @@ shape = SubResource("RectangleShape2D_vr33p")
 
 [node name="Message" type="Label" parent="Blessing"]
 visible = false
-offset_left = -150.0
-offset_top = -200.0
-offset_right = 48.0
-offset_bottom = -177.0
-theme_override_font_sizes/font_size = 28
+offset_left = -78.0
+offset_top = -196.0
+offset_right = 129.0
+offset_bottom = -172.0
+theme_override_fonts/font = ExtResource("4_yed2h")
+theme_override_font_sizes/font_size = 20
 text = "Surasa blesses Hanuman!"
 label_settings = SubResource("LabelSettings_lpjaf")
 

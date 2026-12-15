@@ -92,18 +92,19 @@ position = Vector2(1228, 7)
 position = Vector2(4824, -72)
 scale = Vector2(2, 2)
 speed = 60.0
+health = 3
 
 [node name="Sprite2D" parent="Enemies/Simhika" index="0"]
-modulate = Color(0.2797579, 0.63045764, 0, 1)
+modulate = Color(0.65882355, 0.9411765, 0.627451, 1)
 
 [node name="Lankini" parent="Enemies" instance=ExtResource("5_0sajg")]
 position = Vector2(6617, -95)
 scale = Vector2(2.5, 2.5)
 speed = 120.0
-health = 0
+health = 5
 
 [node name="Sprite2D" parent="Enemies/Lankini" index="0"]
-modulate = Color(0.83231485, 0.22114691, 0.7967103, 1)
+modulate = Color(0.9411765, 0.65882355, 0.9098039, 1)
 
 [node name="LankaGate" type="Area2D" parent="."]
 position = Vector2(8600, 130)

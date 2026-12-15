@@ -61,7 +61,7 @@ animations = [{
 size = Vector2(126, 127)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5fce4"]
-size = Vector2(80, 80)
+size = Vector2(110, 110)
 
 [node name="Hanuman" type="CharacterBody2D"]
 script = ExtResource("1_qwpjo")
